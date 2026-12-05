@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS.MANI / TV SERVICE | Digital & Smart LED TV Repair</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@500&family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7faf8;
+    --bg-alt: #f1f4f3;
+    --white: #ffffff;
+    --border: #bdc9c6;
+    --primary: #005c55;
+    --primary-dark: #004742;
+    --primary-light: #c5e6e1;
+    --accent: #863b00;
+    --accent-dark: #6e3000;
+    --text: #181c1c;
+    --muted: #3e4947;
+    --footer-bg: #2d3130;
+    --footer-text: #eef1f0;
+    --error: #ba1a1a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: 'Source Sans 3', system-ui, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  .section { padding: 64px 40px; border-bottom: 1px solid var(--border); }
+  .section.alt { background: var(--bg-alt); }
+  .section.light { background: var(--bg); }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  .heading-xl {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+  .heading-lg {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: -0.2px;
+    color: var(--text);
+  }
+  .heading-md {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 22px;
+    color: var(--text);
+  }
+  .body-lg { font-size: 16px; line-height: 24px; color: var(--muted); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.1px;
+    border-radius: 4px;
+    padding: 14px 24px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s ease, opacity 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: #fff; color: var(--text); border-color: var(--border); padding: 15px 25px; }
+  .btn-secondary:hover { background: var(--bg); }
+  .btn-accent { background: var(--accent); color: #fff; width: 100%; }
+  .btn-accent:hover { background: var(--accent-dark); }
+  .btn-block { width: 100%; }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn .material-symbols-outlined { font-size: 16px; }
+
+  /* ---------- Header ---------- */
+  .site-header { background: var(--bg); border-bottom: 1px solid var(--border); padding: 0 40px; }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 36px; height: 36px;
+    background: var(--primary-light);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary);
+  }
+  .brand-icon .material-symbols-outlined { font-size: 24px; }
+  .brand-name { display: flex; flex-direction: column; }
+  .brand-name strong { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 16px; line-height: 16px; }
+  .brand-name span {
+    font-family: 'Source Code Pro', monospace;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a { font-weight: 600; font-size: 15px; letter-spacing: 0.1px; color: var(--muted); }
+  .nav-links a:hover { color: var(--primary); }
+  .header-cta {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.2px;
+    padding: 10px 16px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { background: var(--bg); }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px;
+    align-items: center;
+  }
+  .hero-copy { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 20px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-light);
+    color: #4a6864;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.2px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    align-self: flex-start;
+  }
+  .eyebrow .material-symbols-outlined { font-size: 16px; color: var(--primary); }
+  .hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 54px;
+    letter-spacing: -0.75px;
+    color: var(--text);
+  }
+  .hero p.lead { font-size: 18px; line-height: 28px; color: var(--muted); max-width: 581px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 8px; }
+
+  .hero-media {
+    grid-column: 8 / span 5;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .photo-frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, rgba(0, 92, 85, 0.18), rgba(134, 59, 0, 0.12)),
+      repeating-linear-gradient(45deg, #e6eeec 0 12px, #dde7e4 12px 24px);
+  }
+  .photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--primary);
+    padding: 16px;
+    font-size: 14px;
+  }
+  .photo-placeholder .material-symbols-outlined { font-size: 48px; opacity: 0.7; }
+  .photo-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .media-caption { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 4px; }
+  .cap-left {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 600; font-size: 13px; letter-spacing: 0.2px; color: var(--text);
+  }
+  .cap-left .material-symbols-outlined { font-size: 16px; color: var(--primary); }
+  .cap-right { font-family: 'Source Code Pro', monospace; font-weight: 500; font-size: 14px; color: var(--accent); }
+
+  /* ---------- Achievements ---------- */
+  .achievement-head { margin-bottom: 32px; }
+  .stat-grid { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1 1 260px;
+    max-width: 270px;
+    min-height: 172px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .stat-card .material-symbols-outlined { color: var(--primary); font-size: 24px; }
+  .stat-value {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: -0.2px;
+    color: var(--text);
+  }
+  .stat-label { font-size: 16px; line-height: 24px; color: var(--muted); margin-top: 4px; }
+
+  /* ---------- Lead form + ₹1 card ---------- */
+  .lead-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
+  }
+  .lead-form-card, .diag-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 33px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .lead-form-card { grid-column: 1 / span 6; background: #fff; }
+  .diag-card { grid-column: 7 / span 6; background: var(--bg-alt); }
+
+  .lead-intro { display: flex; flex-direction: column; gap: 8px; }
+
+  form.lead-form { display: flex; flex-direction: column; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 13px; font-weight: 600; letter-spacing: 0.2px; color: var(--text); line-height: 18px; }
+  .field input,
+  .field select {
+    width: 100%;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 16px;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 15px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    appearance: auto;
+  }
+  .field input::placeholder { color: rgba(62, 73, 71, 0.7); }
+  .field input:focus,
+  .field select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 92, 85, 0.15);
+  }
+  .phone-wrap { position: relative; }
+  .phone-wrap input { padding-left: 41px; font-family: 'Source Code Pro', monospace; font-weight: 500; font-size: 14px; }
+  .phone-wrap .material-symbols-outlined {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .field-error { font-size: 13px; color: var(--error); display: none; }
+  .field.invalid input,
+  .field.invalid select { border-color: var(--error); }
+  .field.invalid .field-error { display: block; }
+
+  .form-actions { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+  .form-note { text-align: center; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .form-status {
+    font-size: 15px;
+    line-height: 22px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    display: none;
+    text-align: center;
+  }
+  .form-status.success { display: block; background: var(--primary-light); color: #003f3a; }
+  .form-status.error { display: block; background: #ffdad6; color: #93000a; }
+
+  .diag-header { display: flex; flex-direction: column; gap: 12px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    align-self: flex-start;
+  }
+  .badge .material-symbols-outlined { font-size: 15px; }
+  .included { border-top: 1px solid var(--border); padding-top: 9px; display: flex; flex-direction: column; gap: 16px; }
+  .included ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .included li { display: flex; gap: 12px; align-items: flex-start; }
+  .included li .material-symbols-outlined { font-size: 20px; color: var(--primary); margin-top: 2px; }
+  .included li p { font-size: 16px; line-height: 24px; color: var(--muted); }
+  .included li strong { font-weight: 600; color: var(--text); }
+  .diag-footer { border-top: 1px solid var(--border); padding-top: 17px; display: flex; flex-direction: column; gap: 12px; }
+  .diag-footer .note { font-size: 14px; line-height: 20px; color: var(--muted); }
+
+  /* ---------- Reviews ---------- */
+  .reviews-head { margin-bottom: 32px; }
+  .review-grid { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+  .review-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 25px;
+    flex: 1 1 320px;
+    max-width: 368px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .stars { display: flex; gap: 2px; color: #c77700; }
+  .stars .material-symbols-outlined { font-size: 16px; font-variation-settings: 'FILL' 1; }
+  .review-card blockquote { font-size: 16px; line-height: 24px; color: var(--text); flex: 1; }
+  .review-footer {
+    border-top: 1px solid rgba(189, 201, 198, 0.6);
+    padding-top: 13px;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.2px;
+    color: var(--text);
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start; }
+  .faq-intro { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 12px; }
+  .faq-list { grid-column: 5 / span 8; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 22px;
+    color: var(--text);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .material-symbols-outlined { font-size: 20px; color: var(--muted); transition: transform 0.2s ease; }
+  .faq-item[open] summary .material-symbols-outlined { transform: rotate(180deg); }
+  .faq-answer {
+    border-top: 1px solid rgba(189, 201, 198, 0.6);
+    padding: 9px 20px 20px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--muted);
+  }
+
+  /* ---------- Footer ---------- */
+  .site-footer { background: var(--footer-bg); color: var(--footer-text); padding: 48px 40px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 40px; }
+  .footer-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start; }
+  .footer-brand { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 12px; }
+  .footer-brand .brand-row { display: flex; align-items: center; gap: 10px; }
+  .footer-brand .mark {
+    width: 32px; height: 32px;
+    background: var(--primary);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+  }
+  .footer-brand .mark .material-symbols-outlined { font-size: 16px; }
+  .footer-brand .title { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 20px; line-height: 26px; color: #eef1f0; }
+  .footer-brand p { font-size: 16px; line-height: 24px; color: rgba(238, 241, 240, 0.85); max-width: 384px; }
+  .footer-col { display: flex; flex-direction: column; gap: 12px; }
+  .footer-col.links { grid-column: 6 / span 3; }
+  .footer-col.contact { grid-column: 9 / span 4; }
+  .footer-col h4 { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 16px; line-height: 22px; color: #eef1f0; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col li, .footer-col li a { font-size: 14px; line-height: 20px; color: rgba(238, 241, 240, 0.85); }
+  .footer-col li a:hover { color: #fff; }
+  .footer-col .mono { font-family: 'Source Code Pro', monospace; font-weight: 500; }
+  .footer-bottom { border-top: 1px solid rgba(189, 201, 198, 0.25); padding-top: 25px; font-size: 14px; line-height: 20px; color: rgba(238, 241, 240, 0.8); }
+  .footer-bottom a { margin-left: 4px; }
+  .footer-bottom a:hover { color: #fff; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .section, .site-footer { padding-left: 20px; padding-right: 20px; }
+    .header-inner { flex-wrap: wrap; }
+    .nav-links { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; gap: 16px; padding-bottom: 8px; }
+    .hero-copy, .hero-media { grid-column: 1 / -1; }
+    .hero h1 { font-size: 40px; line-height: 48px; }
+    .lead-form-card, .diag-card { grid-column: 1 / -1; }
+    .faq-intro, .faq-list { grid-column: 1 / -1; }
+    .footer-brand, .footer-col.links, .footer-col.contact { grid-column: 1 / -1; }
+    .heading-xl, .faq-intro .heading-xl { font-size: 30px; line-height: 38px; }
+  }
+
+  @media (max-width: 600px) {
+    .header-cta { display: none; }
+    .hero h1 { font-size: 32px; line-height: 40px; }
+    .hero p.lead { font-size: 16px; line-height: 24px; }
+    .hero-actions .btn { width: 100%; }
+    .lead-form-card, .diag-card { padding: 22px; }
+    .stat-card, .review-card { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ Header ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-icon"><span class="material-symbols-outlined">tv</span></span>
+      <span class="brand-name">
+        <strong>MS.MANI</strong>
+        <span>TV SERVICE</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#diagnostic">₹1 TV Checkup</a>
+      <a href="#reviews">Customer Reviews</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+    <a href="#diagnostic" class="header-cta">Book ₹1 Checkup</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ 1. Hero ============ -->
+  <section class="section hero" id="services">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="material-symbols-outlined">verified</span>
+            Certified Digital &amp; Smart LED TV Repair
+          </span>
+          <h1>Bring your dead or glitchy LED TV back to crystal-clear life.</h1>
+          <p class="lead">No sound, dark screen, backlight failure, or motherboard issues—you don’t need to buy a new TV. We diagnose, repair, and restore all major LED and Smart TV brands with genuine spare parts and doorstep service.</p>
+          <div class="hero-actions">
+            <a href="UPI_LINK_PLACEHOLDER" class="btn btn-primary pay-link">
+              <span class="material-symbols-outlined">event_available</span>
+              Book Your ₹1 TV Checkup
+            </a>
+            <a href="#reviews" class="btn btn-secondary">See What We Fix</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="photo-frame">
+            <div class="photo-placeholder">
+              <div>
+                <span class="material-symbols-outlined">photo_camera</span><br>
+                Save the technician photo as <strong>technician.jpg</strong> next to this file
+              </div>
+            </div>
+            <img src="technician.jpg" alt="Certified technician performing a doorstep Smart LED TV diagnostic checkup with a digital multimeter" onerror="this.style.display='none'">
+          </div>
+          <div class="media-caption">
+            <div class="cap-left">
+              <span class="material-symbols-outlined">home_repair_service</span>
+              Doorstep Diagnostics
+            </div>
+            <div class="cap-right">₹1 Checkup</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. Achievements ============ -->
+  <section class="section alt">
+    <div class="container">
+      <div class="achievement-head">
+        <h2 class="heading-xl">Real repairs. Honest<br>pricing. Zero guesswork.</h2>
+      </div>
+      <div class="stat-grid">
+        <article class="stat-card">
+          <span class="material-symbols-outlined">tv</span>
+          <div>
+            <div class="stat-value">2,500+</div>
+            <div class="stat-label">LED &amp; Smart TVs Successfully Repaired</div>
+          </div>
+        </article>
+        <article class="stat-card">
+          <span class="material-symbols-outlined">schedule</span>
+          <div>
+            <div class="stat-value">98%</div>
+            <div class="stat-label">Same-Day Diagnosis &amp; Fast Turnaround</div>
+          </div>
+        </article>
+        <article class="stat-card">
+          <span class="material-symbols-outlined">verified_user</span>
+          <div>
+            <div class="stat-value">6-Month</div>
+            <div class="stat-label">Service &amp; Spare Parts Warranty</div>
+          </div>
+        </article>
+        <article class="stat-card">
+          <span class="material-symbols-outlined">memory</span>
+          <div>
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Genuine Components—No Cheap Refurbished Fixes</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 & 4. Lead Form + ₹1 Diagnostic ============ -->
+  <section class="section light" id="diagnostic">
+    <div class="container">
+      <div class="lead-grid">
+
+        <!-- Lead form: 4 fields -->
+        <div class="lead-form-card">
+          <div class="lead-intro">
+            <h2 class="heading-lg">Tell us what’s wrong with your TV—we’ll handle the rest.</h2>
+            <p class="body-lg">Share a few quick details below. Our technician will call you back within 30 minutes with an honest estimate and available time slots.</p>
+          </div>
+
+          <form class="lead-form" id="leadForm" novalidate>
+            <div class="field" id="field-name">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="name" autocomplete="name">
+              <span class="field-error">Please enter your full name.</span>
+            </div>
+
+            <div class="field" id="field-phone">
+              <label for="phone">Phone Number</label>
+              <div class="phone-wrap">
+                <span class="material-symbols-outlined">call</span>
+                <input type="tel" id="phone" name="phone" placeholder="xxxxx xxxxxx" autocomplete="tel">
+              </div>
+              <span class="field-error">Please enter a valid 10-digit phone number.</span>
+            </div>
+
+            <div class="field" id="field-tv_brand_size">
+              <label for="tv_brand_size">TV Brand &amp; Size</label>
+              <input type="text" id="tv_brand_size" name="tv_brand_size" placeholder="e.g., Samsung 43&quot; Smart LED">
+              <span class="field-error">Please enter your TV brand and size.</span>
+            </div>
+
+            <div class="field" id="field-issue">
+              <label for="issue">What’s the issue?</label>
+              <select id="issue" name="issue">
+                <option value="">Select an issue</option>
+                <option value="No display">No display</option>
+                <option value="No sound">No sound</option>
+                <option value="Dark screen / backlight">Dark screen / backlight</option>
+                <option value="Power issue">Power issue</option>
+                <option value="Lines or flickering">Lines or flickering</option>
+                <option value="Smart TV / software">Smart TV / software</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="field-error">Please select the issue.</span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                <span class="material-symbols-outlined">call</span>
+                Request a Callback
+              </button>
+              <p class="form-note">Transparent quotes upfront. No hidden inspection charges.</p>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- ₹1 Diagnostic card -->
+        <article class="diag-card">
+          <header class="diag-header">
+            <span class="badge">
+              <span class="material-symbols-outlined">bolt</span>
+              Doorstep / Video Inspection Offer
+            </span>
+            <h3 class="heading-lg">Not sure if your TV is worth repairing?<br>Book a ₹1 diagnostic session.</h3>
+            <p class="body-lg">Before you spend thousands on a repair—or give up and buy a new TV—let a specialist inspect the problem. For just ₹1, you’ll get a clear diagnosis and an exact repair quote.</p>
+          </header>
+
+          <div class="included">
+            <h4 class="heading-md">What’s included in your ₹1 checkup:</h4>
+            <ul>
+              <li>
+                <span class="material-symbols-outlined">check_circle</span>
+                <p><strong>Complete Fault Diagnosis:</strong> We pinpoint whether it’s a backlight, power board, T-Con board, or panel issue.</p>
+              </li>
+              <li>
+                <span class="material-symbols-outlined">check_circle</span>
+                <p><strong>Honest Repair vs. Replace Advice:</strong> If the panel is damaged beyond economical repair, we’ll tell you straight up.</p>
+              </li>
+              <li>
+                <span class="material-symbols-outlined">check_circle</span>
+                <p><strong>Upfront Cost Breakdown:</strong> Exact spare part and labor pricing before any work begins.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="diag-footer">
+            <a href="UPI_LINK_PLACEHOLDER" class="btn btn-accent pay-link">Book My ₹1 Diagnostic</a>
+            <p class="note">Why ₹1? It confirms your booking slot and ensures our technician is reserved exclusively for your inspection.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. Reviews ============ -->
+  <section class="section alt" id="reviews">
+    <div class="container">
+      <div class="reviews-head">
+        <h2 class="heading-xl">Trusted by families who didn't<br>want to throw away a good TV.</h2>
+      </div>
+      <div class="review-grid">
+        <article class="review-card">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+          </div>
+          <blockquote>"My 55-inch Sony went completely black while the sound still worked. The showroom quoted a huge amount, but she diagnosed the backlight strip issue and fixed it the same evening for a fraction of the cost."</blockquote>
+          <div class="review-footer">— Suresh Kumar, Homeowner</div>
+        </article>
+        <article class="review-card">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+          </div>
+          <blockquote>"Super transparent. She showed me the exact burnt capacitor on the power board before replacing it. My TV has been running smoothly for over a year now."</blockquote>
+          <div class="review-footer">— Meenakshi S., Verified Customer</div>
+        </article>
+        <article class="review-card">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+          </div>
+          <blockquote>"The ₹1 checkup saved me from buying a new TV. Clear communication, neat doorstep work, and zero pushiness."</blockquote>
+          <div class="review-footer">— Aravind P., Verified Customer</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. FAQ ============ -->
+  <section class="section light" id="faq">
+    <div class="container">
+      <div class="faq-grid">
+        <div class="faq-intro">
+          <h2 class="heading-xl">Common questions before you book a repair.</h2>
+          <p class="body-lg">Everything you need to know about supported TV brands, doorstep service, and warranty coverage.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>1. Which LED TV brands do you service? <span class="material-symbols-outlined">expand_more</span></summary>
+            <div class="faq-answer">We repair all major brands including Samsung, LG, Sony, Mi, OnePlus, TCL, Vu, Panasonic, Philips, and Realme—both standard LED and Android/Smart TVs.</div>
+          </details>
+          <details class="faq-item">
+            <summary>2. Do you offer doorstep TV repair? <span class="material-symbols-outlined">expand_more</span></summary>
+            <div class="faq-answer">Yes. Our technician can visit your home for diagnosis and most repairs. Your ₹1 checkup confirms the visit and the exact repair quote.</div>
+          </details>
+          <details class="faq-item">
+            <summary>3. Is there a warranty on the repair? <span class="material-symbols-outlined">expand_more</span></summary>
+            <div class="faq-answer">Yes. Every repair comes with a 6-month warranty covering both service and spare parts.</div>
+          </details>
+          <details class="faq-item">
+            <summary>4. How long does a typical LED TV repair take? <span class="material-symbols-outlined">expand_more</span></summary>
+            <div class="faq-answer">Most diagnoses are completed the same day. Repair time depends on the fault and spare part availability, and we will confirm the timeline before any work begins.</div>
+          </details>
+          <details class="faq-item">
+            <summary>5. Why is the diagnostic checkup ₹1 instead of free? <span class="material-symbols-outlined">expand_more</span></summary>
+            <div class="faq-answer">The ₹1 confirms your booking slot and reserves our technician exclusively for your inspection, so you get a committed visit rather than a free lead.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 7. Footer ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-row">
+          <span class="mark"><span class="material-symbols-outlined">tv</span></span>
+          <span class="title">MS.MANI / TV SERVICE</span>
+        </div>
+        <p>Reliable Digital LED TV diagnostics, repair, and care—done right the first time.</p>
+      </div>
+
+      <div class="footer-col links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#diagnostic">₹1 TV Checkup</a></li>
+          <li><a href="#reviews">Customer Reviews</a></li>
+          <li><a href="#faq">FAQs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col contact">
+        <h4>Contact</h4>
+        <ul>
+          <li>Phone / WhatsApp: <span class="mono">+91 9486227292</span></li>
+          <li>Email: M.S.Mani@Gmail.com</li>
+          <li>Service Hours: Mon – Sat, 9:00 AM – 9:00 PM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 MS.MANI / TV SERVICE. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- Configuration ----
+  // Google Apps Script web app URL (deployed Code.gs).
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwyhPaxULJtBIknS1j5Q69TWf4vuaZcd_W2YzIFr_6q3wYqHD5ya8n8efw4hj_rHnQt/exec";
+
+  // UPI payment link for the ₹1 diagnostic (UPI ID: siva25928-2@okhdfcbank).
+  const UPI_LINK = "upi://pay?pa=siva25928-2%40okhdfcbank&pn=MS.MANI%20TV%20SERVICE&am=1&cu=INR&tn=%E2%82%B91%20TV%20Diagnostic%20Checkup";
+
+  // Point every ₹1 payment button at the UPI link.
+  document.querySelectorAll(".pay-link").forEach(function (el) {
+    el.setAttribute("href", UPI_LINK);
+  });
+
+  // ---- Elements ----
+  const form = document.getElementById("leadForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const statusBox = document.getElementById("formStatus");
+
+  // ---- Validation ----
+  function setFieldState(fieldId, valid) {
+    document.getElementById(fieldId).classList.toggle("invalid", !valid);
+  }
+
+  function validateForm(values) {
+    const nameOk  = values.name.length >= 2;
+    const phoneOk = values.phone.replace(/\D/g, "").length >= 10;
+    const brandOk = values.tv_brand_size.length >= 2;
+    const issueOk = values.issue.length > 0;
+
+    setFieldState("field-name", nameOk);
+    setFieldState("field-phone", phoneOk);
+    setFieldState("field-tv_brand_size", brandOk);
+    setFieldState("field-issue", issueOk);
+
+    return nameOk && phoneOk && brandOk && issueOk;
+  }
+
+  function showStatus(type, message) {
+    statusBox.className = "form-status " + type;
+    statusBox.textContent = message;
+  }
+
+  function setLoading(isLoading) {
+    submitBtn.disabled = isLoading;
+    submitBtn.textContent = isLoading ? "Sending…" : "Request a Callback";
+  }
+
+  function showSuccess() {
+    setLoading(false);
+    form.reset();
+    showStatus("success", "Thanks! Our technician will call you back within 30 minutes.");
+  }
+
+  function showError() {
+    setLoading(false);
+    showStatus("error", "Something went wrong. Please try again or call us on +91 9486227292.");
+  }
+
+  // ---- Submit: GET request, works from file:// ----
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    statusBox.className = "form-status";
+    statusBox.textContent = "";
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const tv_brand_size = document.getElementById("tv_brand_size").value.trim();
+    const issue = document.getElementById("issue").value;
+
+    if (!validateForm({ name, phone, tv_brand_size, issue })) return;
+
+    setLoading(true);
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name, phone, tv_brand_size, issue });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+
+  // Clear a field's error as soon as the user edits it
+  ["name", "phone", "tv_brand_size", "issue"].forEach(function (id) {
+    const el = document.getElementById(id);
+    el.addEventListener(el.tagName === "SELECT" ? "change" : "input", function () {
+      document.getElementById("field-" + id).classList.remove("invalid");
+    });
+  });
+</script>
+
+</body>
+</html>
